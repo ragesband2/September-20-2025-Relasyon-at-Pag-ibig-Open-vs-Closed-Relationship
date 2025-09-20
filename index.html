@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyon at Pag-ibig</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .clickable-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .clickable-cell:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Image container styles */
+        .image-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-display {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 10px;
+            transition: all 2s ease;
+        }
+
+        /* Text overlay styles */
+        .text-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Close button */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Voice control */
+        .voice-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .voice-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .voice-btn:hover {
+            background-color: #219150;
+            transform: scale(1.05);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .safe { background-color: #27ae60; }
+        .warning { background-color: #f39c12; }
+        .danger { background-color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relasyon at Pag-ibig: Open vs Closed Relationship</h1>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pag-uuri</th>
+                        <th>Ibinigay na Detalye</th>
+                        <th>Status</th>
+                        <th>Aksyon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Monogamy Era</strong></td>
+                        <td>Tradisyonal na relasyon kung saan ang parehong tao ay eksklusibo sa isa't isa.</td>
+                        <td><span class="status-indicator danger"></span>Danger</td>
+                        <td><div class="clickable-cell">Mag-click para sa detalye</div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bigamy Era</strong></td>
+                        <td>Mga relasyon kung saan ang isang tao ay mayroong dalawa o higit pang kasintahan nang sabay-sabay.</td>
+                        <td><span class="status-indicator warning"></span>Warning</td>
+                        <td><div class="clickable-cell">Mag-click para sa detalye</div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ex Era</strong></td>
+                        <td>Mga dating relasyon na hindi natapos nang maayos, na nagdudulot ng emosyonal na pinsala.</td>
+                        <td><span class="status-indicator danger"></span>Danger</td>
+                        <td><div class="clickable-cell">Mag-click para sa detalye</div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Open Relationship</strong></td>
+                        <td>Mga relasyon kung saan ang parehong tao ay mayroong karapatan na magkaroon ng iba pang kasintahan, ngunit may malinaw na boundary.</td>
+                        <td><span class="status-indicator safe"></span>Safe</td>
+                        <td><div class="clickable-cell">Mag-click para sa detalye</div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Closed Relationship</strong></td>
+                        <td>Mga tradisyunal na monogamous na relasyon kung saan ang parehong tao ay eksklusibo sa isa't isa.</td>
+                        <td><span class="status-indicator warning"></span>Warning</td>
+                        <td><div class="clickable-cell">Mag-click para sa detalye</div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="voice-controls">
+            <button class="voice-btn" onclick="startVoiceNarration()">Simulan ang Pagbabasa</button>
+            <button class="voice-btn" onclick="stopVoiceNarration()">Itigil ang Pagbabasa</button>
+        </div>
+    </div>
+
+    <!-- Image Container -->
+    <div class="image-container" id="imageContainer">
+        <div class="close-btn" onclick="closeImage()">&times;</div>
+        <img src="" alt="Detalye ng Relasyon" class="image-display" id="displayedImage">
+        <div class="text-overlay" id="overlayText"></div>
+    </div>
+
+    <script>
+        // Audio context for voice synthesis
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Relationship details data
+        const relationshipData = {
+            "Monogamy Era": {
+                image: "https://picsum.photos/seed/monogamy/800/500.jpg",
+                text: "Sa Monogamy Era, ang mga tao ay naniniwala sa eksklusibong relasyon. Gayunpaman, ito ay maaaring magdulot ng emosyonal na pagkapagod at hindi kompatibilidad. Ang ideya ng 'forever' ay minsan ay hindi realistic, lalo na kapag ang mga kasintahan ay hindi compatible."
+            },
+            "Bigamy Era": {
+                image: "https://picsum.photos/seed/bigamy/800/500.jpg",
+                text: "Sa Bigamy Era, ang isang tao ay mayroong dalawa o higit pang kasintahan nang sabay-sabay. Bagaman ito ay maaaring magdulot ng mas malaking network ng pag-ibig, ito rin ay maaaring magdulot ng mas malaking komplikasyon sa loob ng relasyon at mga boundary."
+            },
+            "Ex Era": {
+                image: "https://picsum.photos/seed/ex-era/800/500.jpg",
+                text: "Ang Ex Era ay tumutukoy sa mga hindi natapos na relasyon na nagdudulot ng emosyonal na pinsala. Ang mga ex na hindi nakakuha ng closure ay maaaring magdulot ng pag-aalinlangan at pagkabalda sa mga bagong relasyon. Ang pag-move on ay isang mahirap na proseso, lalo na kapag ang puso ay nasaktan."
+            },
+            "Open Relationship": {
+                image: "https://picsum.photos/seed/open-relationship/800/500.jpg",
+                text: "Sa Open Relationship, ang mga tao ay mayroong mas malawak na kalayaan sa pag-ibig, ngunit mayroong malinaw na boundary at komunikasyon. Ito ay maaaring magdulot ng mas malaking pag-unawa at pagtitiwala sa pagitan ng mga kasintahan. Ang transparency at komunikasyon ay mahalaga dito."
+            },
+            "Closed Relationship": {
+                image: "https://picsum.photos/seed/closed-relationship/800/500.jpg",
+                text: "Sa Closed Relationship, ang mga tao ay eksklusibo sa isa't isa. Bagaman ito ay tradisyunal, ito rin ay maaaring magdulot ng limitasyon sa pag-unawa at pagtiwala. Ang pagtitipon sa isa lamang na tao ay maaaring magdulot ng pagkalito at pag-aalinlangan sa mga bagong oportunidad."
+            }
+        };
+
+        // Click event handlers
+        document.querySelectorAll('.clickable-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const category = row.cells[0].textContent.trim();
+                
+                if (relationshipData[category]) {
+                    showImageAndText(category);
+                }
+            });
+        });
+
+        // Show image and text with effects
+        function showImageAndText(category) {
+            const data = relationshipData[category];
+            const container = document.getElementById('imageContainer');
+            const image = document.getElementById('displayedImage');
+            const text = document.getElementById('overlayText');
+
+            image.src = data.image;
+            text.textContent = data.text;
+
+            container.style.display = 'flex';
+            
+            // Apply visual effects
+            setTimeout(() => {
+                image.style.filter = 'hue-rotate(45deg)';
+                image.style.transition = 'all 2s ease';
+                
+                setTimeout(() => {
+                    image.style.filter = 'saturation(1.5)';
+                    
+                    setTimeout(() => {
+                        image.style.boxShadow = '0 0 30px rgba(255, 215, 0, 0.8)';
+                        
+                        setTimeout(() => {
+                            image.style.filter = 'none';
+                            image.style.boxShadow = 'none';
+                            
+                            // Start voice narration after effects
+                            startVoiceNarrationForCategory(category);
+                        }, 2000);
+                    }, 2000);
+                }, 2000);
+            }, 100);
+        }
+
+        // Close image container
+        function closeImage() {
+            document.getElementById('imageContainer').style.display = 'none';
+            stopVoiceNarration();
+        }
+
+        // Voice narration functions
+        function startVoiceNarrationForCategory(category) {
+            const text = relationshipData[category].text;
+            speakText(text);
+        }
+
+        function startVoiceNarration() {
+            const fullText = Object.values(relationshipData).map(data => data.text).join(" ");
+            speakText(fullText);
+        }
+
+        function speakText(text) {
+            if (speechSynthesis && !currentUtterance) {
+                currentUtterance = new SpeechSynthesisUtterance(text);
+                currentUtterance.lang = 'tl-PH'; // Tagalog
+                currentUtterance.rate = 0.9;
+                currentUtterance.pitch = 1;
+                
+                currentUtterance.onend = () => {
+                    currentUtterance = null;
+                };
+                
+                speechSynthesis.speak(currentUtterance);
+            }
+        }
+
+        function stopVoiceNarration() {
+            if (speechSynthesis && currentUtterance) {
+                speechSynthesis.cancel();
+                currentUtterance = null;
+            }
+        }
+
+        // Handle page unload
+        window.addEventListener('beforeunload', () => {
+            stopVoiceNarration();
+        });
+    </script>
+</body>
+</html>
